@@ -9,3 +9,7 @@
 5) the tasks are great, but still have only one third of the features that I initially wanted them to have, so will slog away on those over the next months
 
 6) the main template is centralised and clunky, I want something more like Wordpress or Drupal
+
+7) setup a sample site
+
+8) needs documentation
