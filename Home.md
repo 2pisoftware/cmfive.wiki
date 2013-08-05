@@ -1,3 +1,3 @@
 Welcome to the cmfive wiki!
 
-[[CrazyIdeas]]
+[[Crazy Ideas]]
