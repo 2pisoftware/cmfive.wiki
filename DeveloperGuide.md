@@ -5,13 +5,21 @@ CmFive is a framework for developing web based business applications.
 
 The main focus is on facilitating fast development of functionality with minimal boilerplate code.
 
-## Framework
-A good place to learn about the framework is to look at the example module.
-The tasks module provides more complex examples.
+The framework provides object persistence features and a routing controller with actions and templates.
+
+The framework follows strict module based isolation of code with hooks and listeners provided for integration.
+
+The framework comes with a number of modules providing UI for common models including Users, Tasks, Time logs, Wiki, Files.
+
+The related [CRM project](http://2pisoftware.com/products/2picrm/) is a closed source module for CmFive that provides Accounts, Projects, Invoicing, Expenses, Hosting and Staff.
+
+The framework provides well tested libraries for persistence, template rendering and HTML generation from records.
+
+A good place to learn about the framework is to look at the example module. The tasks module provides more complex examples.
+
 
 ## Files and Directory Structure
 A cmfive site includes the following top level files and directories
-
     config.php - the main configuration file for the site
     index.php - point of entry for all requests
     system - cmfive source code
@@ -28,7 +36,6 @@ A cmfive site includes the following top level files and directories
 A typical installation symlinks the cmfive repository system folder and copies other key top level files into the project folder. Other folders are created by the system on demand.
 
 Inside the system folder are the following important files and directories
-
     composer
     modules
     classes
@@ -65,7 +72,6 @@ All HTTP request to a cmfive application are routed through index.php
 
 The request url is used to determine which module and action should handle the request 
 Url format is <domain>/<module>/<action>-<subaction>/<additional parameters> 
-
 An action can choose to handle POST, GET or ALL requests by convention of function eg doSomething_POST()
   
 ## Structure of a Module
@@ -110,7 +116,7 @@ A module folder contains the following important files and directories
 
     templates
         when an action functions complete, output rendering is initiated using template files using a similar convention if one is available.
-        for example the availability of /example/templates/edit.tpl.php (and example/actions/edit.php) will trigger first the action code and then the template code.
+        for example the availability of /example/templates/edit.tpl.php (and example/actions/edit.png) will trigger first the action code and then the template code.
         The template code runs in a special context created by web for rendering.
         Data is passed from actions to templates using web context.
              ie $w->ctx("table","my table content"); means that the variable $table is available in the template.
@@ -138,22 +144,94 @@ A module folder contains the following important files and directories
     <module>.listeners.php 
 
 ## Models
-        Models in Depth
-        DbObject
-        DbService
-        Retrieving Many Objects
-        Get One Object
-        Create, Retrieve, Update, Delete
-        Date and Time Transformations
-        Making an Object Searchable
-        Storing Object Modification Information
-        Sanitising and Validation
-        UI Hints
-        Full Text Search
+### Models in Depth
+Model files are stored in  a modules models folder.
+
+Models in CmFive are simple php classes extending the CmFive base class DbObject.
+The base class provides a number of features including persistence and validation.
+
+Model classes correspond to data models representing persistent elements of the system. 
+
+```
+$user=new User();
+$user->name='fred';
+if ($user=>validate()) {
+	$user->updateOrInsert();
+}
+.....
+$user->delete();
+```
+
+### DbObject
+
+The DbObject class relies significantly on convention in naming to implement *automagic* features
+
+Magic Database object Subclasses should either have the same name as the DB table, or need to override getDbTableName() function.
+- Define the Database Table Name (optional, see DbObject::getDbTableName()):`
+	     public $_db_table = "<table name>";
+
+All properties need to have the same name as DB table properties or need to be considered in getDbColumnName() function.
+
+A subclass can define the following special properties for special handling:
+-  _* properties are considered transient not automatically saved to DB
+-  dt_* any property starting with dt_ will be transformed into seconds when loaded from DB and turned back into MySQL datetime format when saved to DB.
+-  d_* as above but data only
+-  t_* as above but time only
+-  is_deleted when exists will be set to 1 instead of deleting the table data on object::delete(), to really delete the data in the DB ::delete(true) must be called!
+- Auditing of inserts and updates happens automatically to an audit table.However this can be turned off by setting `public $__use_auditing = false;`
+	 
+#### Create, Retrieve, Update, Delete
+
+#### Date and Time Transformations
+#### Making an Object Searchable/Full Text Search
+
+- DbObject supports the use of the following 'Aspects' which can be added to any object using a magic '$_<aspect>' property:
+  - Aspects can be removed in the case of class inheritance. If the parent class has 
+    - `public $_searchable;` defined then this can be removed by a child class using:
+    - `public $_remove_searchable`. However further childclasses can no longer add this aspect!
+  - SearchableAspect -> `public $_searchable;`
+        This Aspect does not add any public functions to the object, but extends the insert/update/delete behaviour so that an index record is created (or updated) in the table object_index which contains the object_id reference and a sanitised string of the content of the source object's fields for fulltext retrieval.
+        Per default all properties (except thos in the $_exclude_index array) are concatenated and included in the index. In order to add custom content (eg. from dependent tables) create the following:
+        function addToIndex() {}
+         Which should return a string to be added to the indexable content. All sanitising and word de-duplication is performed on this.
+#### Storing Object Modification Information
+
+
+#### Sanitising and Validation
+The validate function responds to the _$validation property of a DbObject.
+
+#### UI Hints
+- Automagic Select UI Field Hints, see getSelectOptions() for more info.
+	     `static $_<fieldname>_ui_select_string = array("option1","option2",...);`
+	     `static $_<fieldname>_ui_select_lookup_code = "states";`
+	     `static $_<fieldname>_ui_select_objects_class = "Contact";`
+	     `static $_<fieldname>_ui_select_objects_filter = array("is_deleted"=>0);`
+-  title when exists will be automatically used for object::getSelectOptionTitle() method
+-  name when exists and title doesn't exist then will be used for object::getSelectOptionTitle() method
+
+
+### DbService
+
+DbService is the base class for DbObject and provides functions for searching objects, request parsing, cache and transaction management.
+Service classes in CmFive extend DbService directly. Service classes provide functions relating to many records.
+
+#### Get One Object
+DbService provides the getObject($class, $idOrWhere, $use_cache, $order_by )
+
+#### Retrieving Many Objects
+DbService provides the getObjects($class, $where, $cache_list, $use_cache, $order_by , $offset, $limit)
+
 ## Templates
-        Templates in Depth
-        Layout
-        Html Helper Class
+###Templates in Depth
+        
+###Layout
+			cmFive provides a base layout that a module is rendered inside. The base layout provides the menu, a number of javascript libraries and mobile friendly foundation based layout.
+###Html Helper Class
+The Html class provides a number of static methods for generating standardised HTML from records.
+
+At the highest level, functions like multiColForm and multiColTable take arrays of configuration and render forms and lists.
+There is also support for UI widgets including date pickers and file uploaders.
+
 ## Access Objects via Rest URIs
 ## Search Path
 ## Actions in Depth
@@ -188,9 +266,6 @@ A module folder contains the following important files and directories
                 - dropTable - override to rename name
                 - addCmFiveParameters - list fields you DONT WANT
         - discuss option to improve API on drop table
-
-## Style Guide
-* [Visual Styles](https://docs.google.com/document/d/1IZXW6e4oSBIDjpnt7JAyufAHoI0fPX3fY_f73-WGk8A/)
 
 ## Github workflow
         The new format for branching is as follows:
@@ -230,17 +305,18 @@ What we have is
 - a team policy that in so far as reasonable, all development tasks will include a testing component related to that feature for regression security. 
 - We also have the start of a continuous integration deployment process using docker, jenkins and other tools.
 
+It's hard to present visually because who wants to look at tests. We could use
+- source code (I've attached a sample of test suite files)
+- test run output
+- screen shot output of acceptance tests (generated by a codeception extension)
+- codeception web pages
 ### Testing Completeness
-
 #### Core system classes
-
     Config
     Web
     DbService
     DbObject
-
 #### Object Classes
-
     ./var/www/cmfive/modules/example/models:
         -ExampleData.php
     ./var/www/cmfive/modules/wiki/models:
@@ -329,9 +405,7 @@ What we have is
         TaskUserNotify.php
     ./var/www/cmfive/system/modules/timelog/models:
         Timelog.php
-
 ####Service classes
-
     ./modules/example/models/ExampleService.php
     ./modules/wiki/models/WikiService.php
     ./system/classes/DbService.php
@@ -360,9 +434,7 @@ What we have is
     ./system/modules/task/models/TaskService.php
     ./system/modules/timelog/models/TimelogService.php
 #### Action functions
-
 #### Acceptance by features
-
     Features
         Admin
             Users
