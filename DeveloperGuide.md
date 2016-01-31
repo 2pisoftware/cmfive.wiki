@@ -11,6 +11,7 @@ The tasks module provides more complex examples.
 
 ## Files and Directory Structure
 A cmfive site includes the following top level files and directories
+
     config.php - the main configuration file for the site
     index.php - point of entry for all requests
     system - cmfive source code
@@ -27,6 +28,7 @@ A cmfive site includes the following top level files and directories
 A typical installation symlinks the cmfive repository system folder and copies other key top level files into the project folder. Other folders are created by the system on demand.
 
 Inside the system folder are the following important files and directories
+
     composer
     modules
     classes
@@ -63,6 +65,7 @@ All HTTP request to a cmfive application are routed through index.php
 
 The request url is used to determine which module and action should handle the request 
 Url format is <domain>/<module>/<action>-<subaction>/<additional parameters> 
+
 An action can choose to handle POST, GET or ALL requests by convention of function eg doSomething_POST()
   
 ## Structure of a Module
