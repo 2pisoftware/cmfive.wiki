@@ -189,6 +189,9 @@ A module folder contains the following important files and directories
                 - addCmFiveParameters - list fields you DONT WANT
         - discuss option to improve API on drop table
 
+## Style Guide
+* [Visual Styles](https://docs.google.com/document/d/1IZXW6e4oSBIDjpnt7JAyufAHoI0fPX3fY_f73-WGk8A/)
+
 ## Github workflow
         The new format for branching is as follows:
         master is more or less on par with latest production branch, but may include new features which are stable, but not yet released
