@@ -11,7 +11,7 @@ This module can be used to list all users, create, update and delete users.
 ![Users](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/users.png)
 They can also manage the role based access controls for this user using the Permissions button from the list. By checking roles, the user is allowed to use additional features.
 ![User Permissions](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/user_permissions.png)
-Access to this module is limited to a user with `user` role.
+Access to this module is limited to a administrator users.
 
 ### Groups
 This module can be used to list all user groups, create, update and delete user groups.
