@@ -143,6 +143,61 @@ A module folder contains the following important files and directories
 
     <module>.listeners.php 
 
+## Authentication and Authorisation
+CmFive supports highly customisable access controls around users, groups and roles.
+
+Users can be assigned roles. Assignment to a role enables features or customisations dependant on how the code in a module interprets those roles.
+
+Roles can be managed in association with groups. User are members of groups. Role can be assigned directly to users or to groups. A user inherits all the role of any groups they are assigned to.
+
+CmFive tasks and wiki modules provide for association directly with users and offer additional access restrictions based on their models.  Details are provided in per module documentation.
+
+### Auth Module
+Most of the code related to authentication is through the auth module. 
+
+The AuthService class provides some key functions including
+
+- allowed - determine if the logged in user is allowed access to a given URL.
+- user - returns the current logged in user as a User object.
+- hasRole($role) - checks if the logged in user has matching role.
+- any many more
+
+The user object has a function  `allowed` which implements collation of a users roles and runs the global roles functions seeking a true result to allow access.
+
+The AuthService `allowed` function basically relies on the user allowed function for the currently logged in user. The function caches its results as the `allowed` function is typically called many times during page rendering to determine whether elements should be rendered. For example, the generation of a menu calls `allowed` for each menu item.
+
+
+
+### Role Files
+Roles files provide one approach to customising behavior. Using role files, you can explicitly enable a list of urls that are allowed when a user has a role or apply other filtering techniques.
+
+In each module there can be a file in the root module folder called roles.<modulename>.php  .
+In these files are global functions named as role_<rolename>_allowed($web,$path). 
+In checking access for a user, each associated role is checked by calling the matching global function if it exists.
+*If any of these functions return true, access is granted.
+
+For example if user joe is associated with a role for wiki_user and is a member of group staff which is associated with roles for user and comments then the functions role_wiki_user_allowed, role_user_allowed and role_comments_allowed are called with the current url path.
+
+Typically role files use the checkUrl as a shortcut for matching module/action/subaction eg inside wiki/wiki.roles.php
+
+		function role_wiki_user_allowed(Web $w,$path) {
+			return  $w->checkUrl($path, "wiki", null, "*");
+		}
+
+Means that users with wiki_user role are granted access if the path matches /wiki/*
+
+The check for roles is made with every request to cmfive. The root level index.php calls Web->start, which calls AuthService->user()->allowed() where the relevant role files for this user are tested for access to the current URL.
+
+
+### Object based permissions.
+Model classes that extend DbObject can override the canView,canList,canEdit,canDelete functions to fine tune the access behavior per object.
+By default these functions all return true.
+
+Alternative implementation of these functions typically takes roles into account. They will also typically consider an object field such owner_id.
+
+These functions are not called automatically but must be used explicitly by developers to check object permissions before calling update,insert or delete. They can also be used in templates to fine tune template rendering based on object permissions. *This should not be used as an alternative to properly designed queries in sourcing any data to be rendered.*
+
+
 ## Models
 ### Models in Depth
 Model files are stored in  a modules models folder.
@@ -250,7 +305,6 @@ There is also support for UI widgets including date pickers and file uploaders.
         Global $modules Array
         Changing System Module Configuration
         Overriding Another Module
-## Authentication and Authorisation
 
 ## Database Migrations
         GUI in admin section - admin users only
