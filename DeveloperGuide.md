@@ -174,8 +174,8 @@ Roles files provide one approach to customising behavior. Using role files, you 
 In each module there can be a file in the root module folder called roles.<modulename>.php  .
 In these files are global functions named as role_<rolename>_allowed($web,$path). 
 In checking access for a user, each associated role is checked by calling the matching global function if it exists.
-> *If any of these functions return true, access is granted.
-> * Note that a single role file that returns true incorrectly invalidates role based protection for ALL modules.
+*If any of these functions return true, access is granted.*
+ *Note that a single role file that returns true incorrectly invalidates role based protection for ALL modules.*
 
 For example if user joe is associated with a role for wiki_user and is a member of group staff which is associated with roles for user and comments then the functions role_wiki_user_allowed, role_user_allowed and role_comments_allowed are called with the current url path.
 
