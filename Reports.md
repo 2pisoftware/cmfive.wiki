@@ -79,7 +79,7 @@ They are also applied to the generation of PDF format reports that are available
 **Templates are not applied to XML or CSV export formats which render automatically and are not customisable.**
 
 Templates can be checked as enabled for email. Email enabled templates are added as attachments when reports are bulk emailed.
-![Report Templates List](images/report_template_edit.png)
+![Report Templates Edit](images/report_template_edit.png)
 
 A scheduler such as cron can be used to trigger the email action for regular reporting.
 
