@@ -8,14 +8,14 @@ Context sensitive help is available through the menu question mark.
 ## Admin
 ### Users
 This module can be used to list all users, create, update and delete users.
-![Users](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/users.png)
+![Users](images/users.png)
 They can also manage the role based access controls for this user using the Permissions button from the list. By checking roles, the user is allowed to use additional features.
-![User Permissions](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/user_permissions.png)
+![User Permissions](images/user_permissions.png)
 Access to this module is limited to a administrator users.
 
 ### Groups
 This module can be used to list all user groups, create, update and delete user groups.
-![User Groups](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/listgroups.png)
+![User Groups](images/listgroups.png)
 After creating a group, a user can click the group title to edit the name or use the More Information button to update the roles based permissions that are associated with this group.
 
 The More Information page also provides membership management to add and delete members from the group.
@@ -120,7 +120,7 @@ As a task assignee, the dashboard is a useful entry point to the tasks module.
 
 ### Dashboard
 The Task Dashboard provides a summary of tasks and task groups relating to you. 
-![Task Dashboard](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/task_dashboard.png)
+![Task Dashboard](images/task_dashboard.png)
 
 Summaries are shown for your tasks, overdue and urgent tasks.
 
@@ -128,7 +128,7 @@ Access to this module is limited to a user with `task` role.
 
 ### Task List
 The Task List allows fine grained filtering of Tasks.
-![Task List](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/task_list.png)
+![Task List](images/task_list.png)
 
 To view a Task in detail, click on the task title.
 
@@ -149,7 +149,7 @@ Access to this module is limited to a user with `task` role.
 
 ### Taskgroups
 This module allows managing groups and group members.
-![Task Group](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/task_groups.png)
+![Task Group](images/task_groups.png)
 
 Create a new task group using the `New Task Group` button.
 
@@ -159,12 +159,12 @@ There is also an optional description and defaults for task type, priority and a
 
 You can modify a task and manage members and notifications by clicking on the title of the task group on the Manage Task Groups page. 
 A detailed task view is shown including members and their roles. Membership and roles can be managed using the member list buttons.
-![Task Group Details](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/view_task_group.png)
+![Task Group Details](images/view_task_group.png)
 
 The task group fields can be managed using the `Edit Task Group` button.
 
 Notifications for this taskgroup can be managed using the `Notifications` tab.
-![Task Group Notifications](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/task_group_notifications.png)
+![Task Group Notifications](images/task_group_notifications.png)
 
 You can also click `Task List` to see a list of tasks in this task group.
 
@@ -185,7 +185,7 @@ Start by clicking the `New Task` link in the menu.
 By first selecting the Task Group, the form will allow you to make further selections relevant to that Task Group.
 You must enter a type, title and status for the task.
 You may also want to assign the task to a user or fill priority, due date, effort, hours or description fields.
-![New Task](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/new_task.png)
+![New Task](images/new_task.png)
 
 Access to this module is limited to a user with `task` role.
 
@@ -194,7 +194,7 @@ Access to this module is limited to a user with `task` role.
 By default you will recieve all available notifications. You can limit this using this module to manage the notifications that you receive in response to task changes.
 
 The module lists the Task Groups you are a member of, showing your role within that group and the types of notifications you will receive. 
-![New Task](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/new_task.png)
+![New Task](images/new_task.png)
 
 You can set up each of your Task Groups so that you will be notified of events that take place to Tasks relevant to you. For any given group,you can click the `Edit` button to edit your notifications. 
 Depending upon your role, you can receive notifications for Tasks you have created, for Tasks assigned to you or, if you are a Group Owner, for activity in any Task within that group.
@@ -202,23 +202,23 @@ Depending upon your role, you can receive notifications for Tasks you have creat
 You can also set the specific Task Events for which you wish to receive notifications. 
 
 Each task group also has notification selections that affect the choices available in this module.
-![Task Notifications](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/task_group_notifications_edit.png)
+![Task Notifications](images/task_group_notifications_edit.png)
 
 Access to this module is limited to a user with `task` role.
 
 
 ### Timelog 
 The timelog modules provides a simple way to capture time logged against tasks. It lists of all time logs for the logged in user sorted by most recent. 
-![Timelog List](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/timelog_list.png)
+![Timelog List](images/timelog_list.png)
 The timelog module also offers a quick entry for adding time logs. You must fill the module (Tasks), select a task from the autocomplete list and provide start and end dates and description.
-![Timelog List](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/new_timelog.png)
+![Timelog List](images/new_timelog.png)
 If you visit a task page before clicking the add timelog button, the task will be automatically populated.
 
 Access to this module is limited to a user with `task` role.
 
 ### Task Timer
 When a editing a task, an extra element appears on the menu to start and stop a timer. 
-![Timer](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/start_timer.png)
+![Timer](images/start_timer.png)
 When a timer is started you are asked to enter a description for the time log.
 
 When a timer is stopped a new time log entry is created for this task.
@@ -229,7 +229,7 @@ When a timer is stopped a new time log entry is created for this task.
 ## Inbox
 
 This module provides features similar to an email in listing and filtering messages and allowing a user to create and reply to messages.
-![Inbox](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/inbox.png)
+![Inbox](images/inbox.png)
 The system generates a number of notifications to individual users which can always be found here. Where a user has an email address set, notifications are sent to their email address as well.
 
 Messages can be archived and deleted. This can be applied to many messages at once using the checkboxes.
@@ -248,17 +248,17 @@ Wikis can be created using the `New Wiki` menu item. You must provide a title. Y
 A detailed view of a wiki is available by clicking the title of the wiki in the list.
 
 The Edit tab provides a textarea for editing the wiki content in Markdown syntax. 
-![Wiki Edit](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/wiki_edit.png)
+![Wiki Edit](images/wiki_edit.png)
 
 A wiki contains many pages. By default, the wiki will open on it's home page. 
 
 To create a new page, enter a link where you surround the page title with double square brackets. eg [[MyNewPage]] .
 Page titles cannot include spaces.
 Save the current wiki page and then click the link to the new page in the `View` tab to edit the new page.
-![Wiki Edit](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/wiki_view.png)
+![Wiki Edit](images/wiki_view.png)
 
 The Wiki History and Page History tabs provide access to previous versions of the wiki pages.
-![Wiki Edit](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/wiki_history.png)
+![Wiki Edit](images/wiki_history.png)
 
 Access to the wiki is managed using the Members tab. Users can be assigned or removed  to/from the wiki. 
 Users are assigned as either `readers` or `editors` and `readers` will see a wiki with a restricted set of tabs.

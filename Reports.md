@@ -58,7 +58,7 @@ Field types include date, datetime, time, text, textarea, select, autocomplete, 
 ` @@[[date_created||date||Created ]] || [[ date_modified||date||Modified]] | All Contacts||SELECT id, concat(firstname, ' ', surname) as fullname, email FROM contact where dt_created > {{date_created}}@@`
 
 These parameters can be filled when the report is run.
-![Report Parameters](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_parameters.png)
+![Report Parameters](images/report_parameters.png)
 
 Select and autocomplete type fields can be populated with a sql query. Your SQL must rename the appropriate fields as `value` and `title`, for populating selectable options.
 
@@ -72,14 +72,14 @@ See Advanced Reports below for more details.
 By default a report is rendered in HTML table format listing all columns and rows.
 
 The Templates tab allows multiple templates to be associated with the report which can be selected to override the layout and potentially collate the results.
-![Report Templates List](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_templates_list.png)
+![Report Templates List](images/report_templates_list.png)
 
 Templates are applied to the HTML output when they are selected prior to running a report. 
 They are also applied to the generation of PDF format reports that are available for download as a button once the report has run.
 **Templates are not applied to XML or CSV export formats which render automatically and are not customisable.**
 
 Templates can be checked as enabled for email. Email enabled templates are added as attachments when reports are bulk emailed.
-![Report Templates List](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_template_edit.png)
+![Report Templates List](images/report_template_edit.png)
 
 A scheduler such as cron can be used to trigger the email action for regular reporting.
 
@@ -90,9 +90,9 @@ When you create a new template you must
 
 - check the template as active 
 - fill the module field as `report`
-- ![Report Template Details](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_template_edit_details.png)
+- ![Report Template Details](images/report_template_edit_details.png)
 - fill the Template Body field under the Template tab.
-- ![Report Template ](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_template_edit_template.png)
+- ![Report Template ](images/report_template_edit_template.png)
 
 The template processer uses the Twig language, you can find more information about this on the [Twig Website](http://twig.sensiolabs.org/).
 
