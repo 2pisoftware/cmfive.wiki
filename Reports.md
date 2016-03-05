@@ -50,18 +50,18 @@ Special marker replacements include
 
 #### Parameters
 The report can be configured to respond to parameters. Parameters are added as a block before the SQL lines surrounded by double square brackets in the format `[[fieldName||fieldType||fieldLabel]]`.
-
 **This syntax means that you cannot use || in your SQL statements. Use OR instead. **
 
 Field types include date, datetime, time, text, textarea, select, autocomplete, radio.
 **Date and time fields must start with dt_, d_ or t_  **
 
-> @@[[date_created||date||Created ]] || [[ date_modified||date||Modified]] | All Contacts||SELECT id, concat(firstname, ' ', surname) as fullname, email FROM contact where dt_created > {{date_created}}@@
+` @@[[date_created||date||Created ]] || [[ date_modified||date||Modified]] | All Contacts||SELECT id, concat(firstname, ' ', surname) as fullname, email FROM contact where dt_created > {{date_created}}@@`
 
 These parameters can be filled when the report is run.
 ![Report Parameters](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_parameters.png)
 
 Select and autocomplete type fields can be populated with a sql query. Your SQL must rename the appropriate fields as `value` and `title`, for populating selectable options.
+
 `[[status||select||Status||select distinct status as value, status as title from task order by status]] `
 
 See Advanced Reports below for more details.
@@ -144,47 +144,14 @@ You can use mysql variables to add a count column to your results. This will wor
 
 
 #### Hyperlinks
-For display on the web page format only, links may be created linking a given field with a given URL. This requires the use of the <field>_link name. It is requred that the field be repeated in the statement without a reference to hyperlinks.
 
-To create a link it is necessary to use concat to concatenate the given URL with the field value which will complete the link, eg. an item ID. This field is renamed as <field>_link.
+Links can be created for reports by selecting a field and an alias named as <realfield>_link filled with a concatenation of text and field values resulting in a link.
 
-NOTE: if using {{webroot}}, DO NOT include a leading '/' in your URL. Also include an unlinked reference to the field.
+`concat('{{webroot}}','task/viewtask',id) as title_link, title ....`
 
-Example:
-... concat('{{webroot}}','task/viewtask',id) as title_link, title ....
+** If using {{webroot}}, DO NOT include a leading '/' in your URL. **
 
-This syntax will return: <a href="http://flow.pyramidpower.com.au/task/viewtask/54">My Task</a>
+These selections can be used in templates and are used in the default HTML and PDF templates.
 
-Example:
-It may be required that the field to be linked is a concatenation of other fields as follows:
-
-... concat('{{webroot}}','task/viewtask',id) as fullname_link, concat(firstname,' ',lastname) as fullname ....
-
-NOTE: the URL will not be displayed in export types other than Web Page.
-
-
-
-#### A complete sample report
-So our complete report may look like the following:
-
-[[status||select||Status||select distinct status as value, status as title from form_data_gc order by status]]
-[[salesrep||select||SalesRep||select u.id as value, concat(c.firstname,' ',c.lastname) as title from user u, contact c where u.contact_id = c.id and u.id in (select distinct user_id from sales_agency_member where role = 'sales_rep') order by title]]
-[[dt_fromdate||date||From]]
-[[dt_todate||date||To]]
-
-@@GC Leads||SELECT status, concat(firstname, ' ', surname) as fullname, phone, suburb, state, dt_created FROM form_data_gc WHERE status = '{{status}}' and dt_created >= '{{dt_fromdate}}' and dt_created <= '{{dt_todate}}'@@
-
-This report provides a list of status and from and to date selections to generate a report of Grid Connect leads of given status and within the date span given.
-
-An Example with Multiple SQL and a Hyperlink:
-[[dt_from||date||From]]
-[[dt_to||date||To]]
-
-@@With URL||select concat('{{webroot}}','task/viewtask/',id) as title_link, task_type, status, priority, dt_due from task where dt_due >= '{{dt_from}}' and dt_due <= '{{dt_to}}' and assignee_id = {{current_user_id}}@@
-
-@@Without URL||select title, task_type, status, priority, dt_due from task where dt_due >= '{{dt_from}}' and dt_due <= '{{dt_to}}' and assignee_id = {{current_user_id}}@@
-
-This example will return a list of tasks for the logged in user for a given date span. The first recordset provides the list of tasks with the title With URL. It will display the task title linked to the details of the actual task.
-
-The second recordset returns the same list of tasks with a title Without URL and indeed there is no links in this recordset.
+** The default HTML and PDF templates require that the selected fields are named as above and will generate the link `<a href='http://yoursite.com/task/viewtask/54">Task Title</a> in the report output`  **
 
