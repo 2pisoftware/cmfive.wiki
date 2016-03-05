@@ -82,7 +82,9 @@ Templates can be checked as enabled for email. Email enabled templates are added
 
 ![Report Templates Edit](images/report_template_add.png)
 
-A scheduler such as cron can be used to trigger the email action for regular reporting.
+A scheduler such as cron can be used to trigger the email action for regular reporting. Authentication bypass can be configured for the trigger host, typically localhost.
+`// bypass authentication if sent from the following IP addresses
+Config::set("system.allow_from_ip", ['172.17.0.2'=>['report/email'], '192.168.99.1' =>['report/email']]);`
 
 #### System Templates
 You must first create templates to associate using the Template menu item in Admin. 
@@ -143,6 +145,40 @@ You can use mysql variables to add a count column to your results. This will wor
 
 #### Images
 
+A line chart can be generated using the report query `@@ title || select login,unix_timestamp(dt_created) from user ; @@` to select two fields per row, label and value.
+
+The following template renders the graph.
+`<script src="/system/templates/js/chart-js/Chart.js"></script>
+<canvas id="canvas" height="450" width="600"></canvas>
+	<script>
+      
+		var barChartData = {
+			labels : [
+              {% for label in data[0]['results'] %}
+              "{{ label[0] }}",
+              {% endfor %}
+            ],
+			datasets : [
+				{
+					fillColor : "rgba(220,220,220,0.5)",
+					strokeColor : "rgba(220,220,220,1)",
+					data : [
+                      {% for values in data[0]['results'] %}
+                      {{ values[1] }},
+                      {% endfor %}
+                    ]
+				}
+			]
+			
+		}
+
+	var myLine = new Chart(document.getElementById("canvas").getContext("2d")).Bar(barChartData);
+	
+	</script>`
+
+There are example graph templates in the report/install/templates folder.
+
+This approach will not work for PDF rendering.
 
 #### Hyperlinks
 
