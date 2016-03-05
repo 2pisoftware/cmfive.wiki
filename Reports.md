@@ -17,7 +17,7 @@ The reports dashboard lists reports that are available to the logged in user.
 Where the user has permission, reports can be edited and deleted.
 
 The report results can be accessed by clicking the report title in the list.
-![Report Dashboard](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_dashboard.png)
+![Report Dashboard](images/report_dashboard.png)
 
 ### Creating a Report
 Start by clicking the `Create a Report` menu item. You only need to provide a title.
