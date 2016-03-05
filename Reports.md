@@ -33,6 +33,8 @@ Each SQL line contains multiple fields ending in a raw SQL query. Fields are sep
 
 > @@All Contacts||SELECT id, concat(firstname, ' ', surname) as fullname, email FROM contact@@
 
+The `View Database` tab may be useful in creating your SQL query.
+
 
 #### Marker Replacements
 Double curly brackets {{<fieldName>}} in the SQL query are replaced by report parameters and special values.
@@ -48,10 +50,10 @@ Special marker replacements include
 
 #### Parameters
 The report can be configured to respond to parameters. Parameters are added as a block before the SQL lines surrounded by double square brackets in the format `[[<fieldName>||<fieldType>||<Title>]]`.
-!!This syntax means that you cannot use || in your SQL statements. Use OR instead. 
+**This syntax means that you cannot use || in your SQL statements. Use OR instead. **
 
 Field types include date, datetime, time, text, textarea, select, autocomplete, radio.
-!! Date and time fields must start with dt_, d_ or t_  
+**Date and time fields must start with dt_, d_ or t_  **
 
 > @@[[date_created||date||Created ]] || [[ date_modified||date||Modified]] | All Contacts||SELECT id, concat(firstname, ' ', surname) as fullname, email FROM contact where dt_created > {{date_created}}@@
 
@@ -66,21 +68,44 @@ See Advanced Reports below for more details.
 
 ### Templates
 
-The Templates tab allows multiple templates to be associated with the report.
+By default a report is rendered in HTML table format listing all columns and rows.
 
-You must first create templates to render the data. Create a System Template using the Template menu item in Admin and set the module to the text `report` so it can be used for developing reports.
+The Templates tab allows multiple templates to be associated with the report which can be selected to override the layout and potentially collate the results.
+[Report Templates List](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_templates_list.png)
 
-The template processer uses the Twig language, you can find more information about this on the Twig Website.
+Templates are applied to the HTML output when they are selected prior to running a report. 
+They are also applied to the generation of PDF format reports that are available for download as a button once the report has run.
+** Templates are not applied to XML or CSV export formats which render automatically and are not customisable.**
+
+Templates can be checked as enabled for email. Email enabled templates are added as attachments when reports are bulk emailed.
+[Report Templates List](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_template_edit.png)
+
+A scheduler such as cron can be used to trigger the email action for regular reporting.
+
+#### System Templates
+You must first create templates to associate using the Template menu item in Admin. 
+
+When you create a new template you must 
+
+- check the template as active 
+- fill the module as `report`
+- [Report Template Details](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_template_edit_details.png)
+- fill the Template Body field under the Template tab.
+- [Report Template ](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_template_edit_template.png)
+
+The template processer uses the Twig language, you can find more information about this on the [Twig Website](http://twig.sensiolabs.org/).
 
 A good first step when creating a new template, is to look at the data. You can use the following twig statement in your template to do this:
 
-{{dump(data)}}
+`{{dump(data)}}`
 
 
+### Viewing a report
 
-Reports can be exported as CSV, PDF, XML or viewed as a web page. Special term substitutions are available which are listed under the View Database tab of the Create Report form and the View Report forms.
+Report results can be accessed from the Report Dashboard or using the `Execute Report` button when editing a report.
+If there are associated templates or report parameters, the user is given the option to make selections.
 
-Also provided under this tab is a quick reference to lookup Flow tables and their fields for building SQL statements.
+Report results are generated as HTML can be exported as CSV, PDF, XML using the buttons at the top. 
 
 
 
