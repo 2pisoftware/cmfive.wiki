@@ -72,14 +72,14 @@ See Advanced Reports below for more details.
 By default a report is rendered in HTML table format listing all columns and rows.
 
 The Templates tab allows multiple templates to be associated with the report which can be selected to override the layout and potentially collate the results.
-[Report Templates List](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_templates_list.png)
+![Report Templates List](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_templates_list.png)
 
 Templates are applied to the HTML output when they are selected prior to running a report. 
 They are also applied to the generation of PDF format reports that are available for download as a button once the report has run.
-** Templates are not applied to XML or CSV export formats which render automatically and are not customisable.**
+**Templates are not applied to XML or CSV export formats which render automatically and are not customisable.**
 
 Templates can be checked as enabled for email. Email enabled templates are added as attachments when reports are bulk emailed.
-[Report Templates List](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_template_edit.png)
+![Report Templates List](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_template_edit.png)
 
 A scheduler such as cron can be used to trigger the email action for regular reporting.
 
@@ -89,10 +89,10 @@ You must first create templates to associate using the Template menu item in Adm
 When you create a new template you must 
 
 - check the template as active 
-- fill the module as `report`
-- [Report Template Details](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_template_edit_details.png)
+- fill the module field as `report`
+- ![Report Template Details](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_template_edit_details.png)
 - fill the Template Body field under the Template tab.
-- [Report Template ](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_template_edit_template.png)
+- ![Report Template ](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_template_edit_template.png)
 
 The template processer uses the Twig language, you can find more information about this on the [Twig Website](http://twig.sensiolabs.org/).
 
@@ -149,9 +149,9 @@ Links can be created for reports by selecting a field and an alias named as <rea
 
 `concat('{{webroot}}','task/viewtask',id) as title_link, title ....`
 
-** If using {{webroot}}, DO NOT include a leading '/' in your URL. **
+**If using {{webroot}}, DO NOT include a leading '/' in your URL. **
 
 These selections can be used in templates and are used in the default HTML and PDF templates.
 
-** The default HTML and PDF templates require that the selected fields are named as above and will generate the link `<a href='http://yoursite.com/task/viewtask/54">Task Title</a> in the report output`  **
+**The default HTML and PDF templates require that the selected fields are named as above and will generate the link `<a href='http://yoursite.com/task/viewtask/54">Task Title</a>` in the report output  **
 
