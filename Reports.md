@@ -49,7 +49,8 @@ Special marker replacements include
 
 
 #### Parameters
-The report can be configured to respond to parameters. Parameters are added as a block before the SQL lines surrounded by double square brackets in the format `[[<fieldName>||<fieldType>||<Title>]]`.
+The report can be configured to respond to parameters. Parameters are added as a block before the SQL lines surrounded by double square brackets in the format `[[fieldName||fieldType||fieldLabel]]`.
+
 **This syntax means that you cannot use || in your SQL statements. Use OR instead. **
 
 Field types include date, datetime, time, text, textarea, select, autocomplete, radio.
@@ -61,7 +62,7 @@ These parameters can be filled when the report is run.
 ![Report Parameters](https://raw.githubusercontent.com/2pisoftware/cmfive/0-8-0-BRANCH/doc/wiki/report_parameters.png)
 
 Select and autocomplete type fields can be populated with a sql query. Your SQL must rename the appropriate fields as `value` and `title`, for populating selectable options.
-> [[status||select||Status||select distinct status as value, status as title from task order by status]] 
+`[[status||select||Status||select distinct status as value, status as title from task order by status]] `
 
 See Advanced Reports below for more details.
 
