@@ -193,9 +193,7 @@ The check for roles is made with every request to cmfive. The root level index.p
 Configuration options allow bypass of authentication for certain url endpoints.
 
 system.allow_module enables access to a module where there is no role based allow rules.
-`Config::set("system.allow_module", array(
-    // "rest", // uncomment this to switch on REST access to the database objects.
-));`
+`Config::set("system.allow_module", array( "rest" ));`
 
 system.allow_action enables access to module actions where there is no role based allow rules.
 Note that the following actions must be allowed for the system to work correctly.
