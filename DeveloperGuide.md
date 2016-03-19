@@ -189,6 +189,26 @@ Means that users with wiki_user role are granted access if the path matches /wik
 
 The check for roles is made with every request to cmfive. The root level index.php calls Web->start, which calls AuthService->user()->allowed() where the relevant role files for this user are tested for access to the current URL.
 
+### Authentication Bypass
+Configuration options allow bypass of authentication for certain url endpoints.
+
+system.allow_module enables access to a module where there is no role based allow rules.
+`Config::set("system.allow_module", array( "rest" ));`
+
+system.allow_action enables access to module actions where there is no role based allow rules.
+Note that the following actions must be allowed for the system to work correctly.
+`Config::set('system.allow_action', array(
+    "auth/login",
+    "auth/forgotpassword",
+    "auth/resetpassword",
+));`
+
+system.allow_from_ip enables access to selected actions from a specific IP address
+`Config::set("system.allow_from_ip", array(
+	"10.0.0.0" => array("action1", "action2"),
+));`
+
+
 
 ### Object based permissions.
 Model classes that extend DbObject can override the canView,canList,canEdit,canDelete functions to fine tune the access behavior per object.
