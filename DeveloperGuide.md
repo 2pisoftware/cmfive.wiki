@@ -308,6 +308,14 @@ The Html class provides a number of static methods for generating standardised H
 At the highest level, functions like multiColForm and multiColTable take arrays of configuration and render forms and lists.
 There is also support for UI widgets including date pickers and file uploaders.
 
+### Misc
+You can add a counter to tabs by adding a span inside your tab header and giving it a special class. The class format is
+"cmfive__count-\<html class you want to count\>". I.e:
+```html
+<span class='label secondary round cmfive__count-attachment'></span>
+```
+is what we use to count attachments for an object in the tab header.
+
 ## Access Objects via Rest URIs
 ## Search Path
 ## Actions in Depth
