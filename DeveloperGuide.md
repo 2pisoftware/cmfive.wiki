@@ -351,13 +351,7 @@ is what we use to count attachments for an object in the tab header.
         - discuss option to improve API on drop table
 
 ## Github workflow
-        The new format for branching is as follows:
-        master is more or less on par with latest production branch, but may include new features which are stable, but not yet released
-        production branches are used for every major release, they will only accept bug fixes, but no new features can be added
-            production branches should start with the name dev-
-        feature branches are used for developing new features or fixing a particular bug, they will be merged into master
-        bugfix branches are branched off of a production branch to develop and test a bugfix for that branch
-        both feature and bugfix branches should be deleted after they have been merged
+        cmfive uses the GitFlow branching model.
 
 ## Contributing
 CmFive is an open source GPL licenced software framework and business web application. 
@@ -366,12 +360,4 @@ To contribute please send pull requests to https://github.com/2pisoftware/cmfive
 
 Please ensure that all tests pass before submitting patches. 
 
-The cmfive core team user docker images to standardise and simplify development workflow. 
 
-An image 2pisoftware/cmfive is available on the docker.io hub. 
-
-
-## Test Framework
-CmFive uses codeception and phantom js for unit and acceptance tests. A related repository [testrunner repository](https://github.com/2pisoftware/testrunner/) provides scripts for bootstrap and running of tests within CmFive
-
-The docker image makes it very easy to develop with cmfive and run the test suite.
